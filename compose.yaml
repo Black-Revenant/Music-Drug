@@ -1,0 +1,9 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./media:/app/media:ro
+      - ./catalog.json:/app/catalog.json:ro
+      - ./data:/app/data
